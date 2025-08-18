@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -119,5 +119,75 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .prose {
+    @apply max-w-none;
+  }
+  
+  .prose :where(h1):not(:where([class~="not-prose"] *)) {
+    @apply text-3xl font-bold mt-8 mb-4;
+  }
+  
+  .prose :where(h2):not(:where([class~="not-prose"] *)) {
+    @apply text-2xl font-semibold mt-6 mb-3;
+  }
+  
+  .prose :where(h3):not(:where([class~="not-prose"] *)) {
+    @apply text-xl font-medium mt-4 mb-2;
+  }
+  
+  .prose :where(p):not(:where([class~="not-prose"] *)) {
+    @apply mb-4;
+  }
+  
+  .prose :where(ul):not(:where([class~="not-prose"] *)) {
+    @apply list-disc pl-6 mb-4;
+  }
+  
+  .prose :where(ol):not(:where([class~="not-prose"] *)) {
+    @apply list-decimal pl-6 mb-4;
+  }
+  
+  .prose :where(li):not(:where([class~="not-prose"] *)) {
+    @apply mb-1;
+  }
+  
+  .prose :where(li > ul):not(:where([class~="not-prose"] *)) {
+    @apply mb-0;
+  }
+  
+  .prose :where(a):not(:where([class~="not-prose"] *)) {
+    @apply text-primary underline hover:text-primary/90;
+  }
+  
+  .prose :where(blockquote):not(:where([class~="not-prose"] *)) {
+    @apply border-l-4 border-primary pl-4 italic my-4;
+  }
+  
+  .prose :where(code):not(:where([class~="not-prose"] *)) {
+    @apply bg-muted px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+  
+  .prose :where(pre):not(:where([class~="not-prose"] *)) {
+    @apply bg-muted p-4 rounded-lg overflow-x-auto my-4;
+  }
+  
+  .prose :where(pre code):not(:where([class~="not-prose"] *)) {
+    @apply bg-transparent p-0 rounded-none;
+  }
+  
+  .prose :where(table):not(:where([class~="not-prose"] *)) {
+    @apply min-w-full my-4;
+  }
+  
+  .prose :where(th):not(:where([class~="not-prose"] *)) {
+    @apply border-b px-4 py-2 text-left font-semibold;
+  }
+  
+  .prose :where(td):not(:where([class~="not-prose"] *)) {
+    @apply border-b px-4 py-2;
   }
 }

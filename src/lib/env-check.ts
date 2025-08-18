@@ -11,6 +11,7 @@ export function checkEnvironmentVariables() {
     ai: {
       openai: process.env.OPENAI_API_KEY,
       anthropic: process.env.ANTHROPIC_API_KEY,
+      google: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
     },
   };
 
@@ -21,7 +22,11 @@ export function checkEnvironmentVariables() {
     supabase: !!(
       requiredEnvVars.supabase.url && requiredEnvVars.supabase.anonKey
     ),
-    ai: !!(requiredEnvVars.ai.openai || requiredEnvVars.ai.anthropic),
+    ai: !!(
+      requiredEnvVars.ai.openai ||
+      requiredEnvVars.ai.anthropic ||
+      requiredEnvVars.ai.google
+    ),
     allConfigured: false,
   };
 
@@ -33,34 +38,34 @@ export function checkEnvironmentVariables() {
 export function getSetupInstructions() {
   return [
     {
-      service: "Clerk",
-      description: "Authentication service for user management",
+      service: 'Clerk',
+      description: 'Authentication service for user management',
       steps: [
-        "Go to https://dashboard.clerk.com/",
-        "Create a new application",
-        "Copy NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY to .env.local",
+        'Go to https://dashboard.clerk.com/',
+        'Create a new application',
+        'Copy NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY to .env.local',
       ],
-      envVars: ["NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY", "CLERK_SECRET_KEY"],
+      envVars: ['NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY', 'CLERK_SECRET_KEY'],
     },
     {
-      service: "Supabase",
-      description: "Database and real-time subscriptions",
+      service: 'Supabase',
+      description: 'Database and real-time subscriptions',
       steps: [
-        "Go to https://supabase.com/dashboard",
-        "Create a new project",
-        "Copy NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local",
+        'Go to https://supabase.com/dashboard',
+        'Create a new project',
+        'Copy NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local',
       ],
-      envVars: ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY"],
+      envVars: ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_ANON_KEY'],
     },
     {
-      service: "OpenAI",
-      description: "AI language model for chat functionality",
+      service: 'Google AI',
+      description: 'AI language model for generating questions and career plans',
       steps: [
-        "Go to https://platform.openai.com/",
-        "Create an API key",
-        "Copy OPENAI_API_KEY to .env.local",
+        'Go to https://ai.google.dev/',
+        'Create an API key',
+        'Copy GOOGLE_GENERATIVE_AI_API_KEY to .env.local',
       ],
-      envVars: ["OPENAI_API_KEY"],
+      envVars: ['GOOGLE_GENERATIVE_AI_API_KEY'],
     },
   ];
 }

@@ -27,6 +27,7 @@ We welcome contributions to the CodeGuide Starter Kit! This document provides gu
 ### Making Changes
 
 1. Create a new branch for your feature or bug fix:
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -34,12 +35,14 @@ We welcome contributions to the CodeGuide Starter Kit! This document provides gu
 2. Make your changes following our coding standards (see below)
 
 3. Test your changes thoroughly:
+
    ```bash
    npm run lint
    npm run build
    ```
 
 4. Commit your changes with a descriptive commit message:
+
    ```bash
    git commit -m "feat: add new feature description"
    ```
@@ -49,27 +52,32 @@ We welcome contributions to the CodeGuide Starter Kit! This document provides gu
 ## Coding Standards
 
 ### TypeScript
+
 - Use strict TypeScript throughout the codebase
 - Define proper types for all props, functions, and API responses
 - Utilize the configured path aliases (`@/`) for imports
 
 ### React & Next.js
+
 - Use server components by default, client components only when needed
 - Follow the established patterns in the codebase
 - Utilize the App Router structure (`/src/app`)
 
 ### Styling
+
 - Use TailwindCSS for all styling
 - Follow the established design system with shadcn/ui components
 - Support both light and dark themes using CSS custom properties
 - Use existing UI components before creating new ones
 
 ### Database
+
 - All new tables must implement Row Level Security (RLS)
 - Use Clerk user IDs (`auth.jwt() ->> 'sub'`) in RLS policies
 - Follow the established patterns in `supabase/migrations/`
 
 ### Code Organization
+
 - Place reusable utilities in `src/lib/`
 - Use PascalCase for components
 - Group related functionality in appropriate directories
@@ -78,6 +86,7 @@ We welcome contributions to the CodeGuide Starter Kit! This document provides gu
 ## Pull Request Guidelines
 
 ### Before Submitting
+
 - [ ] Code follows the project's style guidelines
 - [ ] Self-review of the code has been performed
 - [ ] Code is properly commented where necessary
@@ -86,13 +95,16 @@ We welcome contributions to the CodeGuide Starter Kit! This document provides gu
 - [ ] Build succeeds (`npm run build`)
 
 ### PR Description
+
 Please include:
+
 - Clear description of what the PR does
 - Why the change is needed
 - Screenshots for UI changes
 - Any breaking changes or migration notes
 
 ### Review Process
+
 - All PRs require at least one review
 - Address all review feedback before merging
 - Maintain a clean git history
@@ -100,7 +112,9 @@ Please include:
 ## Types of Contributions
 
 ### Bug Reports
+
 When filing a bug report, please include:
+
 - Clear description of the issue
 - Steps to reproduce
 - Expected vs actual behavior
@@ -108,13 +122,16 @@ When filing a bug report, please include:
 - Screenshots or error logs if applicable
 
 ### Feature Requests
+
 For new features:
+
 - Describe the problem you're solving
 - Explain why this feature would be beneficial
 - Consider backward compatibility
 - Discuss implementation approach if applicable
 
 ### Documentation
+
 - Keep documentation up to date with code changes
 - Improve existing documentation clarity
 - Add examples for complex features
@@ -123,6 +140,7 @@ For new features:
 ## Code Examples
 
 ### Adding a New Component
+
 ```typescript
 // src/components/ui/my-component.tsx
 import { cn } from "@/lib/utils"
@@ -142,6 +160,7 @@ export function MyComponent({ className, children }: MyComponentProps) {
 ```
 
 ### Database Migration Example
+
 ```sql
 -- supabase/migrations/002_new_feature.sql
 CREATE TABLE example_table (

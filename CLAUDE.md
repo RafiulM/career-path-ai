@@ -52,77 +52,84 @@ src/
 ## Authentication & Database
 
 ### Clerk Integration
+
 - Middleware protects `/dashboard(.*)` and `/profile(.*)` routes
 - Components: `SignInButton`, `SignedIn`, `SignedOut`, `UserButton`
 - User utilities in `src/lib/user.ts` use `currentUser()` from Clerk
 
 ### Supabase Integration
-- **Client**: `createSupabaseServerClient()` for server-side with Clerk tokens  
+
+- **Client**: `createSupabaseServerClient()` for server-side with Clerk tokens
 - **RLS**: Row Level Security uses `auth.jwt() ->> 'sub'` for Clerk user IDs
 - **Example Migration**: `supabase/migrations/001_example_tables_with_rls.sql`
 
 #### Supabase Client Usage Patterns
 
 **Server-side (Recommended for data fetching):**
+
 ```typescript
-import { createSupabaseServerClient } from "@/lib/supabase"
+import { createSupabaseServerClient } from '@/lib/supabase';
 
 export async function getServerData() {
-  const supabase = await createSupabaseServerClient()
-  
+  const supabase = await createSupabaseServerClient();
+
   const { data, error } = await supabase
     .from('posts')
     .select('*')
-    .order('created_at', { ascending: false })
-  
+    .order('created_at', { ascending: false });
+
   if (error) {
-    console.error('Database error:', error)
-    return null
+    console.error('Database error:', error);
+    return null;
   }
-  
-  return data
+
+  return data;
 }
 ```
 
 **Client-side (For interactive operations):**
-```typescript
-"use client"
 
-import { supabase } from "@/lib/supabase"
-import { useAuth } from "@clerk/nextjs"
+```typescript
+'use client';
+
+import { supabase } from '@/lib/supabase';
+import { useAuth } from '@clerk/nextjs';
 
 function ClientComponent() {
-  const { getToken } = useAuth()
+  const { getToken } = useAuth();
 
   const fetchData = async () => {
-    const token = await getToken()
-    
+    const token = await getToken();
+
     // Pass token manually for client-side operations
     const { data, error } = await supabase
       .from('posts')
       .select('*')
-      .auth(token)
-    
-    return data
-  }
+      .auth(token);
+
+    return data;
+  };
 }
 ```
 
 ## UI & Styling
 
 ### TailwindCSS Setup
+
 - **Version**: TailwindCSS v4 with PostCSS
 - **Custom Properties**: CSS variables for theming
 - **Dark Mode**: Class-based with `next-themes`
 - **Animations**: `tw-animate-css` package included
 
 ### shadcn/ui Components
+
 - **Style**: New York variant
 - **Theme**: Neutral base color with CSS variables
 - **Icons**: Lucide React
 - **Components Available**: 40+ UI components (Button, Card, Dialog, etc.)
 
 ### Theme System
+
 - **Provider**: `ThemeProvider` in layout with system detection
 - **Toggle Components**: `ThemeToggle` (dropdown) and `SimpleThemeToggle` (button)
 - **Persistence**: Automatic theme persistence across sessions
@@ -130,6 +137,7 @@ function ClientComponent() {
 ## AI Integration
 
 ### Vercel AI SDK
+
 - **Endpoint**: `/api/chat/route.ts`
 - **Providers**: Anthropic Claude and OpenAI support
 - **Chat Component**: Real-time streaming chat interface
@@ -138,31 +146,34 @@ function ClientComponent() {
 ## Development Conventions
 
 ### File Organization
+
 - **Components**: Use PascalCase, place in appropriate directories
 - **Utilities**: Place reusable functions in `src/lib/`
 - **Types**: Define alongside components or in dedicated files
 - **API Routes**: Follow Next.js App Router conventions
 
 ### Import Patterns
+
 ```typescript
 // Path aliases (configured in tsconfig.json)
-import { Button } from "@/components/ui/button"
-import { getCurrentUser } from "@/lib/user"
-import { supabase } from "@/lib/supabase"
+import { Button } from '@/components/ui/button';
+import { getCurrentUser } from '@/lib/user';
+import { supabase } from '@/lib/supabase';
 
 // External libraries
-import { useTheme } from "next-themes"
-import { SignedIn, useAuth } from "@clerk/nextjs"
+import { useTheme } from 'next-themes';
+import { SignedIn, useAuth } from '@clerk/nextjs';
 ```
 
 ### Component Patterns
+
 ```typescript
 // Client components (when using hooks/state)
-"use client"
+'use client';
 
 // Server components (default, for data fetching)
 export default async function ServerComponent() {
-  const user = await getCurrentUser()
+  const user = await getCurrentUser();
   // ...
 }
 ```
@@ -192,6 +203,7 @@ ANTHROPIC_API_KEY=sk-ant-...
 All database tables should use RLS policies that reference Clerk user IDs via `auth.jwt() ->> 'sub'`.
 
 **Basic User-Owned Data Pattern:**
+
 ```sql
 -- Enable RLS on table
 ALTER TABLE posts ENABLE ROW LEVEL SECURITY;
@@ -214,6 +226,7 @@ CREATE POLICY "Users can delete own posts" ON posts
 ```
 
 **Private Data Pattern:**
+
 ```sql
 -- Completely private to each user
 CREATE POLICY "Users can only access own data" ON private_notes
@@ -221,6 +234,7 @@ CREATE POLICY "Users can only access own data" ON private_notes
 ```
 
 **Conditional Visibility Pattern:**
+
 ```sql
 -- Public profiles or own profile
 CREATE POLICY "Users can read public profiles or own profile" ON profiles
@@ -230,11 +244,12 @@ CREATE POLICY "Users can read public profiles or own profile" ON profiles
 ```
 
 **Collaboration Pattern:**
+
 ```sql
 -- Owner and collaborators can access
 CREATE POLICY "Owners and collaborators can read" ON collaborations
   FOR SELECT USING (
-    auth.jwt() ->> 'sub' = owner_id OR 
+    auth.jwt() ->> 'sub' = owner_id OR
     auth.jwt() ->> 'sub' = ANY(collaborators)
   );
 ```
@@ -242,17 +257,18 @@ CREATE POLICY "Owners and collaborators can read" ON collaborations
 ### Database Operations with Supabase
 
 **Complete CRUD Example:**
+
 ```typescript
-import { createSupabaseServerClient } from "@/lib/supabase"
-import { getCurrentUser } from "@/lib/user"
+import { createSupabaseServerClient } from '@/lib/supabase';
+import { getCurrentUser } from '@/lib/user';
 
 // CREATE - Insert new record
 export async function createPost(title: string, content: string) {
-  const user = await getCurrentUser()
-  if (!user) return null
-  
-  const supabase = await createSupabaseServerClient()
-  
+  const user = await getCurrentUser();
+  if (!user) return null;
+
+  const supabase = await createSupabaseServerClient();
+
   const { data, error } = await supabase
     .from('posts')
     .insert({
@@ -261,126 +277,129 @@ export async function createPost(title: string, content: string) {
       user_id: user.id, // Clerk user ID
     })
     .select()
-    .single()
-  
+    .single();
+
   if (error) {
-    console.error('Error creating post:', error)
-    return null
+    console.error('Error creating post:', error);
+    return null;
   }
-  
-  return data
+
+  return data;
 }
 
 // READ - Fetch user's posts
 export async function getUserPosts() {
-  const supabase = await createSupabaseServerClient()
-  
+  const supabase = await createSupabaseServerClient();
+
   const { data, error } = await supabase
     .from('posts')
-    .select(`
+    .select(
+      `
       id,
       title,
       content,
       created_at,
       user_id
-    `)
-    .order('created_at', { ascending: false })
-  
+    `
+    )
+    .order('created_at', { ascending: false });
+
   if (error) {
-    console.error('Error fetching posts:', error)
-    return []
+    console.error('Error fetching posts:', error);
+    return [];
   }
-  
-  return data
+
+  return data;
 }
 
 // UPDATE - Modify existing record
-export async function updatePost(postId: string, updates: { title?: string; content?: string }) {
-  const supabase = await createSupabaseServerClient()
-  
+export async function updatePost(
+  postId: string,
+  updates: { title?: string; content?: string }
+) {
+  const supabase = await createSupabaseServerClient();
+
   const { data, error } = await supabase
     .from('posts')
     .update(updates)
     .eq('id', postId)
     .select()
-    .single()
-  
+    .single();
+
   if (error) {
-    console.error('Error updating post:', error)
-    return null
+    console.error('Error updating post:', error);
+    return null;
   }
-  
-  return data
+
+  return data;
 }
 
 // DELETE - Remove record
 export async function deletePost(postId: string) {
-  const supabase = await createSupabaseServerClient()
-  
-  const { error } = await supabase
-    .from('posts')
-    .delete()
-    .eq('id', postId)
-  
+  const supabase = await createSupabaseServerClient();
+
+  const { error } = await supabase.from('posts').delete().eq('id', postId);
+
   if (error) {
-    console.error('Error deleting post:', error)
-    return false
+    console.error('Error deleting post:', error);
+    return false;
   }
-  
-  return true
+
+  return true;
 }
 ```
 
 **Real-time Subscriptions:**
-```typescript
-"use client"
 
-import { useEffect, useState } from "react"
-import { supabase } from "@/lib/supabase"
-import { useAuth } from "@clerk/nextjs"
+```typescript
+'use client';
+
+import { useEffect, useState } from 'react';
+import { supabase } from '@/lib/supabase';
+import { useAuth } from '@clerk/nextjs';
 
 function useRealtimePosts() {
-  const [posts, setPosts] = useState([])
-  const { getToken } = useAuth()
+  const [posts, setPosts] = useState([]);
+  const { getToken } = useAuth();
 
   useEffect(() => {
     const fetchPosts = async () => {
-      const token = await getToken()
-      
-      const { data } = await supabase
-        .from('posts')
-        .select('*')
-        .auth(token)
-      
-      setPosts(data || [])
-    }
+      const token = await getToken();
 
-    fetchPosts()
+      const { data } = await supabase.from('posts').select('*').auth(token);
+
+      setPosts(data || []);
+    };
+
+    fetchPosts();
 
     // Subscribe to changes
     const subscription = supabase
       .channel('posts-channel')
-      .on('postgres_changes', 
-        { event: '*', schema: 'public', table: 'posts' }, 
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'posts' },
         (payload) => {
-          fetchPosts() // Refetch on any change
+          fetchPosts(); // Refetch on any change
         }
       )
-      .subscribe()
+      .subscribe();
 
     return () => {
-      subscription.unsubscribe()
-    }
-  }, [getToken])
+      subscription.unsubscribe();
+    };
+  }, [getToken]);
 
-  return posts
+  return posts;
 }
 ```
 
 ### Protected Routes
+
 Routes matching `/dashboard(.*)` and `/profile(.*)` are automatically protected by Clerk middleware.
 
 ### Theme-Aware Components
+
 ```typescript
 // Automatic dark mode support via CSS custom properties
 <div className="bg-background text-foreground border-border">
@@ -392,7 +411,7 @@ Routes matching `/dashboard(.*)` and `/profile(.*)` are automatically protected 
 
 ```bash
 npm run dev          # Start development server with Turbopack
-npm run build        # Build for production  
+npm run build        # Build for production
 npm run start        # Start production server
 npm run lint         # Run ESLint
 ```

@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { getSetupInstructions } from "@/lib/env-check";
-import { CheckCircle, Circle, ExternalLink, Copy } from "lucide-react";
-import { useState } from "react";
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { getSetupInstructions } from '@/lib/env-check';
+import { CheckCircle, Circle, ExternalLink, Copy } from 'lucide-react';
+import { useState } from 'react';
 
 interface SetupGuideProps {
   envStatus: {
@@ -25,17 +25,17 @@ export default function SetupGuide({ envStatus }: SetupGuideProps) {
       setCopiedVar(text);
       setTimeout(() => setCopiedVar(null), 2000);
     } catch (err) {
-      console.error("Failed to copy to clipboard:", err);
+      console.error('Failed to copy to clipboard:', err);
     }
   };
 
   const getServiceStatus = (service: string) => {
     switch (service.toLowerCase()) {
-      case "clerk":
+      case 'clerk':
         return envStatus.clerk;
-      case "supabase":
+      case 'supabase':
         return envStatus.supabase;
-      case "openai":
+      case 'openai':
         return envStatus.ai;
       default:
         return false;
@@ -43,9 +43,9 @@ export default function SetupGuide({ envStatus }: SetupGuideProps) {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
-      <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold mb-4">🚀 Setup Your Environment</h2>
+    <div className="mx-auto max-w-4xl space-y-6">
+      <div className="mb-8 text-center">
+        <h2 className="mb-4 text-3xl font-bold">🚀 Setup Your Environment</h2>
         <p className="text-gray-600 dark:text-gray-400">
           Configure these services to unlock the full potential of your starter
           kit
@@ -59,38 +59,38 @@ export default function SetupGuide({ envStatus }: SetupGuideProps) {
           return (
             <Card
               key={index}
-              className="p-6 border-2 hover:shadow-lg transition-shadow"
+              className="border-2 p-6 transition-shadow hover:shadow-lg"
             >
               <div className="flex items-start gap-4">
                 <div className="mt-1">
                   {isConfigured ? (
-                    <CheckCircle className="w-6 h-6 text-green-500" />
+                    <CheckCircle className="h-6 w-6 text-green-500" />
                   ) : (
-                    <Circle className="w-6 h-6 text-gray-400" />
+                    <Circle className="h-6 w-6 text-gray-400" />
                   )}
                 </div>
 
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-2">
+                  <div className="mb-2 flex items-center gap-2">
                     <h3 className="text-xl font-semibold">
                       {instruction.service}
                     </h3>
                     {isConfigured && (
-                      <span className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
+                      <span className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-800">
                         Configured
                       </span>
                     )}
                   </div>
 
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">
+                  <p className="mb-4 text-gray-600 dark:text-gray-400">
                     {instruction.description}
                   </p>
 
                   {!isConfigured && (
                     <>
                       <div className="mb-4">
-                        <h4 className="font-medium mb-2">Setup Steps:</h4>
-                        <ol className="list-decimal list-inside space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                        <h4 className="mb-2 font-medium">Setup Steps:</h4>
+                        <ol className="list-inside list-decimal space-y-1 text-sm text-gray-600 dark:text-gray-400">
                           {instruction.steps.map((step, stepIndex) => (
                             <li key={stepIndex}>{step}</li>
                           ))}
@@ -98,7 +98,7 @@ export default function SetupGuide({ envStatus }: SetupGuideProps) {
                       </div>
 
                       <div className="mb-4">
-                        <h4 className="font-medium mb-2">
+                        <h4 className="mb-2 font-medium">
                           Environment Variables:
                         </h4>
                         <div className="space-y-2">
@@ -107,7 +107,7 @@ export default function SetupGuide({ envStatus }: SetupGuideProps) {
                               key={envVar}
                               className="flex items-center gap-2"
                             >
-                              <code className="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono flex-1">
+                              <code className="flex-1 rounded bg-gray-100 px-2 py-1 font-mono text-sm dark:bg-gray-800">
                                 {envVar}=your_value_here
                               </code>
                               <Button
@@ -117,9 +117,9 @@ export default function SetupGuide({ envStatus }: SetupGuideProps) {
                                 className="shrink-0"
                               >
                                 {copiedVar === envVar ? (
-                                  <CheckCircle className="w-4 h-4" />
+                                  <CheckCircle className="h-4 w-4" />
                                 ) : (
-                                  <Copy className="w-4 h-4" />
+                                  <Copy className="h-4 w-4" />
                                 )}
                               </Button>
                             </div>
@@ -132,18 +132,18 @@ export default function SetupGuide({ envStatus }: SetupGuideProps) {
                         className="w-full"
                         onClick={() => {
                           const urls = {
-                            Clerk: "https://dashboard.clerk.com/",
-                            Supabase: "https://supabase.com/dashboard",
-                            OpenAI: "https://platform.openai.com/",
+                            Clerk: 'https://dashboard.clerk.com/',
+                            Supabase: 'https://supabase.com/dashboard',
+                            OpenAI: 'https://platform.openai.com/',
                           };
                           window.open(
                             urls[instruction.service as keyof typeof urls],
-                            "_blank",
+                            '_blank'
                           );
                         }}
                       >
                         Open {instruction.service} Dashboard
-                        <ExternalLink className="w-4 h-4 ml-2" />
+                        <ExternalLink className="ml-2 h-4 w-4" />
                       </Button>
                     </>
                   )}
@@ -155,10 +155,10 @@ export default function SetupGuide({ envStatus }: SetupGuideProps) {
       </div>
 
       {envStatus.allConfigured && (
-        <Card className="p-6 border-2 border-green-200 bg-green-50 dark:bg-green-900/20">
+        <Card className="border-2 border-green-200 bg-green-50 p-6 dark:bg-green-900/20">
           <div className="text-center">
-            <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-green-800 dark:text-green-400 mb-2">
+            <CheckCircle className="mx-auto mb-4 h-12 w-12 text-green-500" />
+            <h3 className="mb-2 text-xl font-semibold text-green-800 dark:text-green-400">
               🎉 All Set!
             </h3>
             <p className="text-green-700 dark:text-green-300">
@@ -169,17 +169,17 @@ export default function SetupGuide({ envStatus }: SetupGuideProps) {
         </Card>
       )}
 
-      <Card className="p-6 bg-blue-50 dark:bg-blue-900/20 border-blue-200">
-        <h3 className="font-semibold mb-2 text-blue-800 dark:text-blue-400">
+      <Card className="border-blue-200 bg-blue-50 p-6 dark:bg-blue-900/20">
+        <h3 className="mb-2 font-semibold text-blue-800 dark:text-blue-400">
           💡 Pro Tip
         </h3>
         <p className="text-sm text-blue-700 dark:text-blue-300">
-          After adding your environment variables to{" "}
-          <code className="bg-blue-100 dark:bg-blue-800 px-1 py-0.5 rounded">
+          After adding your environment variables to{' '}
+          <code className="rounded bg-blue-100 px-1 py-0.5 dark:bg-blue-800">
             .env.local
           </code>
-          , restart your development server with{" "}
-          <code className="bg-blue-100 dark:bg-blue-800 px-1 py-0.5 rounded">
+          , restart your development server with{' '}
+          <code className="rounded bg-blue-100 px-1 py-0.5 dark:bg-blue-800">
             npm run dev
           </code>
           for the changes to take effect.
