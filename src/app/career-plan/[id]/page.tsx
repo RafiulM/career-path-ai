@@ -9,6 +9,17 @@ import { Button } from '@/components/ui/button';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { ArrowLeft } from 'lucide-react';
+import ReactFlow, { 
+  Controls, 
+  Background, 
+  MiniMap,
+  useNodesState, 
+  useEdgesState, 
+  addEdge,
+  type Node,
+  type Edge
+} from 'reactflow';
+import 'reactflow/dist/style.css';
 
 interface FlowchartNode {
   id: string;
@@ -31,6 +42,90 @@ interface CareerPlan {
   markdown_explanation: string;
   flowchart_data: FlowchartData;
 }
+
+// Custom node component
+const CustomNode = ({ data }: { data: { label: string } }) => {
+  return (
+    <div className="px-4 py-3 shadow-md rounded-md bg-blue-500 text-white border-2 border-blue-600 min-w-[200px]">
+      <div className="font-medium text-sm text-center">
+        {data.label.length > 30 ? `${data.label.substring(0, 27)}...` : data.label}
+      </div>
+    </div>
+  );
+};
+
+const nodeTypes = {
+  custom: CustomNode,
+};
+
+// Flowchart Visualization Component
+const FlowchartVisualization = ({ data }: { data: FlowchartData }) => {
+  const [nodes, setNodes, onNodesChange] = useNodesState([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  
+  useEffect(() => {
+    if (!data || !data.nodes || data.nodes.length === 0) return;
+    
+    // Calculate positions for a vertical layout
+    const nodeWidth = 200;
+    const nodeHeight = 60;
+    const verticalSpacing = 120;
+    
+    // Convert nodes to React Flow format with vertical positioning
+    const flowNodes: Node[] = data.nodes.map((node, index) => ({
+      id: node.id,
+      type: 'custom',
+      position: { x: 300, y: index * verticalSpacing },
+      data: { label: node.label },
+    }));
+    
+    // Convert edges to React Flow format
+    const flowEdges: Edge[] = data.edges.map((edge) => ({
+      id: `e${edge.from}-${edge.to}`,
+      source: edge.from,
+      target: edge.to,
+      animated: true,
+      style: { stroke: '#94a3b8', strokeWidth: 2 },
+      markerEnd: {
+        type: 'arrowclosed',
+        color: '#94a3b8',
+      },
+    }));
+    
+    setNodes(flowNodes);
+    setEdges(flowEdges);
+  }, [data, setNodes, setEdges]);
+  
+  const onConnect = (params: any) => setEdges((eds) => addEdge(params, eds));
+
+  if (!data || !data.nodes || data.nodes.length === 0) {
+    return (
+      <div className="flex min-h-[300px] items-center justify-center rounded-lg border bg-gray-50 p-4 dark:bg-gray-800">
+        <p className="text-muted-foreground">No flowchart data available</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-[500px] w-full rounded-lg border bg-gray-50 dark:bg-gray-800">
+      <ReactFlow
+        nodes={nodes}
+        edges={edges}
+        onNodesChange={onNodesChange}
+        onEdgesChange={onEdgesChange}
+        onConnect={onConnect}
+        nodeTypes={nodeTypes}
+        fitView
+        className="rounded-lg"
+        proOptions={{ hideAttribution: true }}
+      >
+        <Controls />
+        <MiniMap />
+        <Background gap={12} size={1} />
+      </ReactFlow>
+    </div>
+  );
+};
 
 export default function CareerPlanPage() {
   const [plan, setPlan] = useState<CareerPlan | null>(null);
@@ -129,21 +224,12 @@ export default function CareerPlanPage() {
           </div>
 
           <div className="mb-8">
-            <h2 className="mb-4 text-xl font-semibold">Flowchart</h2>
-            <div className="flex min-h-[300px] items-center justify-center rounded-lg border bg-gray-50 p-4 dark:bg-gray-800">
-              <div className="text-center">
-                <p className="text-muted-foreground">
-                  Flowchart visualization would appear here
-                </p>
-                <p className="text-muted-foreground mt-2 text-sm">
-                  (In a full implementation, this would show an interactive flowchart)
-                </p>
-              </div>
-            </div>
+            <h2 className="mb-4 text-xl font-semibold">Career Path Flowchart</h2>
+            <FlowchartVisualization data={plan.flowchart_data} />
           </div>
 
           <div>
-            <h2 className="mb-4 text-xl font-semibold">Plan Details</h2>
+            <h2 className="mb-4 text-xl font-semibold">Detailed Plan</h2>
             <div className="prose dark:prose-invert max-w-none">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {plan.markdown_explanation}

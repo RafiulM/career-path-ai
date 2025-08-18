@@ -42,22 +42,61 @@ export async function POST(req: Request) {
   try {
     const { initialAnswers, detailedAnswers } = await req.json();
 
-    // Create a prompt based on all user answers
-    const prompt = `Based on the user's answers, generate a comprehensive career plan with a flowchart and detailed explanation.
+    // Create a detailed prompt for comprehensive career plan generation
+    const prompt = `You are an expert career advisor tasked with creating a personalized, comprehensive career development plan for a user. Analyze their background, interests, skills, and goals to provide a detailed roadmap.
 
-User's initial answers:
+User's initial background information:
 ${Object.entries(initialAnswers)
   .map(([question, answer]) => `${question}: ${answer}`)
   .join('\n')}
 
-User's detailed answers:
+User's detailed responses to follow-up questions:
 ${Object.entries(detailedAnswers)
-  .map(([index, answer]) => `Question ${parseInt(index) + 1}: ${answer}`)
+  .map(([index, answer]) => `Follow-up Question ${parseInt(index) + 1}: ${answer}`)
   .join('\n')}
 
-Please generate:
-1. A flowchart with 4-6 steps showing the recommended career path
-2. A detailed markdown explanation for each step with resources and time estimates`;
+INSTRUCTIONS:
+Create a comprehensive career development plan with the following components:
+
+1. FLOWCHART (6-8 steps in a strict vertical downward structure):
+   - Each step should represent a milestone or phase in the career journey
+   - Steps should be logically sequential and build upon each other in a vertical flow
+   - Number the steps clearly (Step 1, Step 2, etc.)
+   - Each step should have a concise, descriptive label (5-10 words max)
+   - Create edges that connect each step in a straight vertical line
+   - Use sequential IDs: "1", "2", "3", etc.
+   - Connect each step to the next: 1->2, 2->3, 3->4, etc.
+   - NO branching paths, NO feedback loops, strictly linear progression
+
+   EXAMPLE FLOWCHART STRUCTURE:
+   Nodes: [{id: "1", label: "Step 1: Learn Python Basics"}, {id: "2", label: "Step 2: Build Portfolio Projects"}, ...]
+   Edges: [{from: "1", to: "2"}, {from: "2", to: "3"}, ...]
+
+2. DETAILED MARKDOWN EXPLANATION:
+   For each step in the flowchart, provide:
+   - A clear heading with the step title
+   - A detailed description of what this step entails
+   - Specific resources (courses, books, websites, tools) with actual links where possible
+   - Time estimates for completion (be realistic)
+   - Potential challenges and how to overcome them
+   - Success metrics or milestones to track progress
+   - Tips for staying motivated and on track
+
+ADDITIONAL REQUIREMENTS:
+- Tailor the advice specifically to the user's background and interests
+- Include both short-term (0-1 year) and long-term (3-5 year) goals
+- Suggest networking opportunities and community involvement
+- Recommend relevant certifications, degrees, or skill-building activities
+- Address potential career pivots or alternative paths
+- Provide salary expectations where relevant
+- Include work-life balance considerations
+- Mention emerging trends in the field
+
+FORMAT YOUR RESPONSE AS FOLLOWS:
+- Flowchart: A structured object with nodes and edges in the exact format specified
+- Explanation: A well-formatted markdown document with headers, lists, and clear sections
+
+Remember to be encouraging, practical, and specific in your recommendations.`;
 
     const { object } = await generateObject({
       model: google('gemini-2.5-flash'),
