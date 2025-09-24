@@ -1,0 +1,29 @@
+# App Flow Document
+
+## Onboarding and Sign-In/Sign-Up
+
+When a new user arrives at the application, they land on a welcoming page that introduces the purpose of Career Path AI. This page highlights the main benefits, such as personalized career plans and an interactive AI advisor, and presents clear calls to action for creating an account or signing in. The user can choose to sign up with their email address and a password or use a single-click social login option with Google. In the email sign-up flow, the user provides their name, email, and a password, then submits the form. A confirmation screen informs the user that a verification email has been sent. After the user clicks the verification link in their inbox, they are redirected back to the application and automatically signed in.
+
+For returning users, the sign-in page accepts either email and password or a social login click. If the user forgets their password, they click the “Forgot Password” link, which leads to a page where they enter their email. The system sends a reset link, and when the user follows that link, they can set a new password. Once they submit the new password, they return to the sign-in page. Signing out is always available from a profile menu in the header; clicking “Sign Out” immediately ends the session and returns the user to the landing page.
+
+## Main Dashboard or Home Page
+
+After signing in, the user arrives at the main dashboard. At the top is a header displaying the application logo on the left and a profile icon on the right. Below the header is a left sidebar navigation panel with links to “Career Path Planner,” “AI Chat Assistant,” and “Settings.” The central area welcomes the user by name and presents two prominent cards: one to start building a career path and another to open the AI chat. At the bottom or side of the dashboard, a small status widget shows recent activity and quick tips for using the app. From this dashboard, the user can move to any major feature by clicking the corresponding navigation item or card.
+
+## Detailed Feature Flows and Page Transitions
+
+When the user clicks on “Career Path Planner,” they are taken to a page with a step-by-step form. The first section asks for their current role, years of experience, and a brief list of skills. The user fills in text inputs or selects from dropdowns, then clicks “Next.” The second section asks for career goals, such as desired job titles or industries. After completion, the user clicks a final “Generate My Path” button. A loading spinner appears while the frontend sends a request to the `/api/career-plan` endpoint. Once the response arrives, the page displays a structured plan divided into phases, each with recommended skills, certifications, and milestone dates. The user can click “Refine Plan” to adjust inputs or “Download PDF” to export the plan.
+
+If the user selects “AI Chat Assistant” from the sidebar, they reach a chat interface page. The top of this page shows a brief instruction: “Ask any career question.” Below, the chat history area displays previous messages in a scrollable view. At the bottom, an input field invites the user to type a message and a send button triggers a call to the `/api/chat` endpoint. While awaiting a response, the user sees a typing indicator. When the AI reply arrives, it appears in the chat history. At any time, users can clear the conversation or save it to revisit later. Navigation between the planner and the chat is instantaneous through the sidebar links.
+
+## Settings and Account Management
+
+Accessing the “Settings” link in the sidebar brings the user to their account management page. At the top is a horizontal tab menu with “Profile,” “Preferences,” and “Security.” In Profile, the user sees fields for their name and email and a button to upload or change their avatar. They edit any field and click “Save Changes,” after which a confirmation message appears. Under Preferences, toggles let the user opt in or out of email notifications for new plan updates or chat summaries. Clicking “Save Preferences” updates their settings. In Security, the user has options to change their password, with fields for current password, new password, and confirmation. A successful update redirects back to the Security tab with a success message. From any settings tab, the user can click “Back to Dashboard” or use the sidebar to return to the main flow.
+
+## Error States and Alternate Paths
+
+If the user enters invalid data anywhere, such as an incorrectly formatted email or missing required field, inline error messages appear under the affected input. On the sign-in page, entering wrong credentials triggers a banner at the top saying “Invalid email or password.” During career plan generation or chat, if the network is down or the server returns an error, the main content area shows a friendly message like “Something went wrong. Please try again,” along with a Retry button. If the user loses their session, any attempt to access a protected page redirects them to the sign-in page with a note that the session expired. For undefined routes or broken links, the application displays a custom 404 page with a link back to the dashboard or landing page.
+
+## Conclusion and Overall App Journey
+
+From the first moment on the landing page through account creation and email verification, the user quickly gains access to the core features. Signing in leads to a clean dashboard with clear paths to either plan a career or chat with the AI advisor. In the planner, they provide personal and career goals, generate a detailed roadmap, and refine it as needed. In the chat, they ask questions and receive instant guidance, saving or clearing conversations at will. Account settings allow them to manage personal details, preferences, and security. Throughout the app, thoughtful error handling and easy navigation ensure a smooth journey from signing up to achieving daily career-planning goals.
