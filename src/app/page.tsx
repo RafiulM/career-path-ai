@@ -18,6 +18,7 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { SignInButton, SignUpButton } from '@clerk/nextjs';
+import { ErrorBoundary } from '@/components/error-boundary';
 
 export default function HomePage() {
   const { user, isLoaded } = useUser();
@@ -73,6 +74,7 @@ export default function HomePage() {
   ];
 
   return (
+    <ErrorBoundary>
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-cyan-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       {/* Hero Section */}
       <div className="container mx-auto px-4 py-16 sm:pt-24">
@@ -229,5 +231,6 @@ export default function HomePage() {
         </Card>
       </div>
     </div>
+    </ErrorBoundary>
   );
 }
